@@ -11,7 +11,7 @@ subcommands a role may run, and which roles own a given capability.
 ## Install
 
 ```sh
-npm install @bounded-systems/policy
+npx jsr add @bounded-systems/policy
 ```
 
 ## Usage
@@ -27,11 +27,11 @@ import {
   POLICY_ROLES,
 } from "@bounded-systems/policy";
 
-const decision = checkPolicy({ tool: "git", subcommand: "push", state, role });
+const decision = checkPolicy("git", "push", state, role);
 
-isReadOnly("gh", "pr view");          // capability classification
+isReadOnly("gh", "view");             // capability classification
 allowedSubcommands("git", role);      // what this role may run
-ownersOf("gh", "pr merge");           // which roles own this authority
+ownersOf("gh", "merge");              // which roles own this authority
 ```
 
 ## Design
