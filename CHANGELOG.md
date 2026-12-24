@@ -1,5 +1,11 @@
 # @bounded-systems/policy
 
+## 0.2.1
+
+### Patch Changes
+
+- cf4c0af: Document the full public API. No code change.
+
 ## 0.2.0
 
 ### Minor Changes
