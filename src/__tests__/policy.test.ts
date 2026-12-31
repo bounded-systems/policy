@@ -131,6 +131,30 @@ describe("checkPolicy", () => {
   });
 });
 
+describe("isReadOnly", () => {
+  test("a subcommand that can write is not a read", () => {
+    expect(isReadOnly("bd", "dep")).toBe(false);
+    expect(isReadOnly("bd", "sql")).toBe(false);
+    expect(isReadOnly("git", "symbolic-ref")).toBe(false);
+  });
+
+  test("the other bd and git reads stay reads", () => {
+    for (const sub of ["list", "show", "view", "ready", "memories", "recall"]) {
+      expect(isReadOnly("bd", sub)).toBe(true);
+    }
+    for (const sub of ["rev-parse", "status", "log", "show", "for-each-ref", "show-ref"]) {
+      expect(isReadOnly("git", sub)).toBe(true);
+    }
+  });
+
+  test("the allowlists for bd dep and bd sql are unchanged", () => {
+    for (const sub of ["dep", "sql"]) {
+      expect(checkPolicy("bd", sub, "planning", "planner").allowed).toBe(true);
+      expect(checkPolicy("bd", sub, "planning", "executor").allowed).toBe(false);
+    }
+  });
+});
+
 describe("phaseToState", () => {
   test("ready_to_merge maps to merging", () => {
     expect(phaseToState("ready_to_merge")).toBe("merging");

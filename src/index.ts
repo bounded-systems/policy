@@ -445,7 +445,8 @@ export function isPolicyTool(value: string): value is PolicyTool {
 // GH — read-vs-mutate classification. Conservatively lists only subcommands
 // that are *unconditional* reads (pure regardless of flags) — the safe basis
 // for caching their results (see @bounded-systems/proc's cachingProcExecutor). A
-// subcommand that can mutate under some flag (git branch -D, gh issue edit) is
+// subcommand that can mutate under some flag (git branch -D, gh issue edit) or
+// argument (git symbolic-ref <name> <ref>, bd dep add, bd sql) is
 // deliberately absent: under-classifying as non-read only costs a cache miss,
 // over-classifying would cache a side effect.
 const READ_ONLY: Record<PolicyTool, ReadonlySet<string>> = {
@@ -461,14 +462,13 @@ const READ_ONLY: Record<PolicyTool, ReadonlySet<string>> = {
     "for-each-ref",
     "merge-base",
     "describe",
-    "symbolic-ref",
     "rev-list",
     "show-ref",
     "name-rev",
     "var",
   ]),
   gh: new Set(["view", "list", "checks", "status"]),
-  bd: new Set(["list", "show", "view", "ready", "memories", "recall", "dep", "sql"]),
+  bd: new Set(["list", "show", "view", "ready", "memories", "recall"]),
   wt: new Set(["list", "status"]),
   prx: new Set<string>(),
   // slack: the whole surface is read-only — all four ops are unconditional reads.
